@@ -1,0 +1,110 @@
+/* General Styles */
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+}
+
+.form-gap {
+  padding-top: 70px; /* Adds space at the top */
+}
+
+.container {
+  margin-top: 50px;
+}
+
+/* Panel Styling */
+.card {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Body */
+.card-body {
+  padding: 20px;
+}
+
+/* Text Alignment */
+.text-center {
+  text-align: center;
+}
+
+/* Lock Icon */
+.fas.fa-lock {
+  color: #337ab7; /* Bootstrap primary color */
+  margin-bottom: 20px;
+}
+
+/* Form Styles */
+.form {
+  margin-top: 20px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.input-group {
+  width: 100%;
+}
+
+/* Updated Input Group for Bootstrap 5 */
+.input-group-text {
+  background-color: #337ab7; /* Bootstrap primary color */
+  color: #fff;
+  border: 1px solid #337ab7;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Form Control Styling */
+.form-control {
+  border: 1px solid #ddd;
+  border-radius: 0 4px 4px 0;
+  box-shadow: none;
+  height: 40px;
+}
+
+/* Focused Input */
+.form-control:focus {
+  border-color: #337ab7; /* Bootstrap primary color */
+  box-shadow: none;
+}
+
+/* Button Styles */
+.btn-primary {
+  background-color: #337ab7; /* Bootstrap primary color */
+  border-color: #2e6da4;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.btn-primary:hover {
+  background-color: #286090; /* Darker shade for hover */
+  border-color: #204d74;
+}
+
+/* Link Styles */
+a {
+  color: #337ab7; /* Bootstrap primary color */
+  text-decoration: none;
+}
+
+a:hover {
+  color: #23527c; /* Darker shade for hover */
+  text-decoration: underline;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .col-md-4 {
+    width: 100%;
+    margin: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border: none;
+  }
+}

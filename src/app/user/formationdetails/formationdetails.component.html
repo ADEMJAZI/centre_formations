@@ -1,0 +1,70 @@
+<app-nav></app-nav>
+
+<main class="formation-layout">
+  <!-- Bloc gauche : Carte de la formation -->
+  <div class="left">
+    <div class="card">
+      <div class="card__title">
+        <div class="icon">
+          <a routerLink="/cours"><i class="fa fa-arrow-left"></i></a>
+        </div>
+        <h3>Détails Formation</h3>
+      </div>
+      <div class="card__body">
+        <div class="half">
+          <div class="featured_text">
+            <h1>{{ formation.name }}</h1>
+            <p class="sub">{{ formation.category.name }}</p>
+            <p class="price">{{ formation.prix | currency:'TND':'symbol':'1.2-2' }}</p>
+          </div>
+          <div class="image">
+            <img [src]="formation.image" alt="Image Formation">
+          </div>
+        </div>
+        <div class="half">
+          <div class="description">
+            <p>{{ formation.description }}</p>
+          </div>
+          <span class="stock"><i class="fa fa-chalkboard-teacher"></i> Formateur</span>
+          <p class="sub">{{ formation.formateur.firstName }} {{ formation.formateur.lastName }}</p>
+
+          <div class="reviews">
+            <ul class="stars">
+              <li *ngFor="let star of [1,2,3,4,5]; let i = index">
+                <i class="fa" [class.fa-star]="i < 4" [class.fa-star-o]="i >= 4"></i>
+              </li>
+            </ul>
+            <span>{{ formation.likesCount }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card__footer">
+              <div class="action">
+                <button *ngIf="!estInscrit" type="button" (click)="inscrire()">S'inscrire</button>
+                <button *ngIf="estInscrit" type="button" (click)="desinscrire()">Se désinscrire</button>
+              </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bloc droite : Commentaires -->
+  <div class="formation-comments half-container">
+    <h3><i class="fa fa-comments"></i> Commentaires</h3>
+
+    <form class="comment-form" (ngSubmit)="submitComment()">
+      <textarea [(ngModel)]="newComment" name="newComment" placeholder="Ajoutez votre commentaire..." required></textarea>
+      <button type="submit">Envoyer</button>
+    </form>
+
+    <div class="comment-list">
+      <div class="comment" *ngFor="let comment of comments">
+        <strong>{{ comment.userName }}</strong>
+        <p>{{ comment.content }}</p>
+        <small>{{ comment.createdAt | date:'short' }}</small>
+      </div>
+    </div>
+  </div>
+</main>
+
+<app-footer></app-footer>

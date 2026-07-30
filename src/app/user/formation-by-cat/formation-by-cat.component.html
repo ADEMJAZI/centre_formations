@@ -1,0 +1,91 @@
+<app-nav></app-nav>
+
+<div class="course-page-container">
+  <!-- Blue Sidebar -->
+  <div class="search-sidebar" >
+    <div class="sidebar-header">
+      <h3>Advanced Search</h3>
+      <button class="close-sidebar" >×</button>
+    </div>
+
+    <div class="search-box">
+      <input type="text" placeholder="Search courses..."
+      [(ngModel)]="serchQuery" name="query" >
+      <i class="fas fa-search"></i>
+    </div>
+    <div class="filter-section">
+      <h4 class="filter-title">Difficulty</h4>
+      <div *ngFor="let level of levels" class="filter-item">
+        <input
+          type="checkbox"
+          [(ngModel)]="level.checked"
+          id="level-{{level.name}}"
+          [ngModelOptions]="{standalone: true}"
+          class="filter-checkbox">
+        <label for="level-{{level.name}}" class="filter-label">
+          {{level.name}}
+        </label>
+      </div>
+    </div>
+
+
+
+    <div class="filter-section">
+      <h4>Price</h4>
+      <div class="price-inputs">
+        <div class="input-group">
+          <label for="minPrice">Min Price</label>
+          <input type="number" placeholder="e.g. 100"
+          [(ngModel)]="minPrice" name="minPrice" >
+        </div>
+        <div class="input-group">
+          <label for="maxPrice">Max Price</label>
+          <input type="number" placeholder="e.g. 1000"
+          [(ngModel)]="maxPrice" name="maxPrice" >
+        </div>
+      </div>
+    </div>
+    <button type="submit"   class="apply-filters btn-blue"
+       (click)="filterFormations()">Apply Filters</button>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <div class="header-section">
+      <button class="filter-toggle btn-blue">
+        <i class="fas fa-filter"></i> Filters
+      </button>
+      <h1>Explore Our Courses</h1>
+      <p>Find the perfect course for your learning journey</p>
+    </div>
+
+    <div class="course-grid">
+      <div class="course-card" *ngFor="let formation of formations">
+        <div class="card-image-container">
+          <img [src]="formation.image" alt="{{ formation.name }}" class="course-image">
+          <span class="price-badge bg-blue">{{ formation.prix | currency:'TND':'symbol':'1.2-2' }} </span>
+        </div>
+
+        <div class="card-content">
+          <h3 class="course-title">
+            <a routerLink="/details/{{ formation._id }}">{{ formation.name }}</a>
+          </h3>
+
+          <div class="course-meta">
+            <span><a style="cursor: pointer;" (click)="toggleLike(formation._id)"><i class="fas fa-star text-blue"></i></a>  {{ formation.likesCount || 0 }}</span>
+            <span><i class="fas fa-users text-blue"></i></span>
+            <span><i class="fas fa-level-up-alt text-blue"></i> {{ formation.level }}</span>
+          </div>
+
+          <div class="course-footer">
+            <span class="duration"><i class="far fa-clock text-blue"></i> 2.0 hrs</span>
+            <a routerLink="/details/{{ formation._id }}" class="enroll-btn text-blue">
+              Enroll Now <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

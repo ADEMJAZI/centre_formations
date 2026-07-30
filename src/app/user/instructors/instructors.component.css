@@ -1,0 +1,190 @@
+/* Instructors Section */
+.container-xxl.py-5 {
+  background-color: #f8f9fa;
+  padding: 5rem 0;
+}
+
+.section-title {
+  display: inline-block;
+  color: #2f1fdf;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 10px;
+  margin-bottom: 0.5rem;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  width: 50px;
+  height: 2px;
+  background: #2f1fdf;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.section-title.bg-white {
+  background-color: transparent !important;
+}
+
+.container-xxl.py-5 h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-bottom: 3rem;
+}
+
+/* Instructor Cards */
+.team-item {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s ease;
+  position: relative;
+  height: 100%;
+}
+
+.team-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(251, 135, 63, 0.15);
+}
+
+.overflow-hidden {
+  overflow: hidden;
+  height: 260px;
+}
+
+.team-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.team-item:hover img {
+  transform: scale(1.1);
+}
+
+/* Social Icons */
+.position-relative.d-flex {
+  z-index: 1;
+}
+
+.bg-light.d-flex {
+  background-color: white !important;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  padding: 0.5rem !important;
+}
+
+.btn-sm-square {
+  width: 32px;
+  height: 32px;
+  border-radius: 50% !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #2f1fdf;
+  border-color: #2f1fdf;
+}
+
+.btn-primary:hover {
+  background-color: #2f1fdf;
+  border-color: #2f1fdf;
+  transform: translateY(-3px) scale(1.1);
+}
+
+/* Instructor Info */
+.text-center.p-4 {
+  padding: 1.5rem !important;
+}
+
+.text-center h5 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #2c3e50;
+}
+
+.text-center small {
+  color: #6c757d;
+  font-size: 0.9rem;
+  display: block;
+}
+
+/* Animations */
+.wow.fadeInUp {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered Animation Delays */
+.wow[data-wow-delay="0.1s"] { animation-delay: 0.1s; }
+.wow[data-wow-delay="0.3s"] { animation-delay: 0.3s; }
+.wow[data-wow-delay="0.5s"] { animation-delay: 0.5s; }
+.wow[data-wow-delay="0.7s"] { animation-delay: 0.7s; }
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+  .overflow-hidden {
+    height: 220px;
+  }
+}
+
+@media (max-width: 992px) {
+  .container-xxl.py-5 {
+    padding: 4rem 0;
+  }
+
+  .container-xxl.py-5 h1 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .overflow-hidden {
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  .team-item {
+    margin-bottom: 2rem;
+  }
+
+  .overflow-hidden {
+    height: 300px;
+  }
+}
+
+@media (max-width: 576px) {
+  .container-xxl.py-5 {
+    padding: 3rem 0;
+  }
+
+  .container-xxl.py-5 h1 {
+    font-size: 1.8rem;
+  }
+
+  .section-title {
+    font-size: 0.9rem;
+  }
+
+  .overflow-hidden {
+    height: 250px;
+  }
+}

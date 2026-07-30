@@ -1,0 +1,51 @@
+
+  <!-- Navbar Start -->
+  <app-nav></app-nav>
+  <!-- Navbar End -->
+
+  <!-- Login Section Start -->
+  <div class="login-container">
+    <div class="login-box">
+      <!-- Left Side Image -->
+      <div class="login-image">
+        <img src="../assets/user/img/icon.jpg" alt="Login Illustration" />
+      </div>
+
+      <!-- Right Side Form -->
+      <form [formGroup]="loginform" (ngSubmit)="onSubmit()" class="login-form shadow">
+        <h2 class="text-center mb-4">Login</h2>
+
+        <!-- Email Field -->
+        <div class="input-box">
+          <i class="fas fa-envelope icon"></i>
+          <input type="email" id="email" placeholder="Email" formControlName="email" />
+        </div>
+        <div *ngIf="loginform.get('email')?.invalid && loginform.get('email')?.touched" class="text-danger small">
+          <small *ngIf="loginform.get('email')?.hasError('required')">Email is required.</small>
+          <small *ngIf="loginform.get('email')?.hasError('email')">Invalid email address.</small>
+        </div>
+
+        <!-- Password Field -->
+        <div class="input-box">
+          <i class="fas fa-lock icon"></i>
+          <input type="password" id="password" placeholder="Password" formControlName="password" />
+        </div>
+        <div *ngIf="loginform.get('password')?.invalid && loginform.get('password')?.touched" class="text-danger small">
+          <small *ngIf="loginform.get('password')?.hasError('required')">Password is required.</small>
+        </div>
+
+        <!-- Actions -->
+        <p class="text-end"><a routerLink="/forget">Forgot password?</a></p>
+        <button type="submit" [disabled]="loginform.invalid" class="btn-submit">Login</button>
+
+        <p class="text-center mt-3">
+          Don't have an account?
+          <a routerLink="/singup">Apprenant</a> or <a routerLink="/singupformateur">Formateur</a>
+        </p>
+      </form>
+    </div>
+
+  </div>
+  <app-footer></app-footer>
+  <!-- Login Section End -->
+

@@ -1,0 +1,150 @@
+<app-sidebar></app-sidebar>
+<!-- Add/Edit Modal -->
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Session Management</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+        <li class="breadcrumb-item">Tables</li>
+        <li class="breadcrumb-item active">Session</li>
+      </ol>
+    </nav>
+  </div>
+  <!-- End Page Title -->
+
+  <section class="section">
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="card">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center">
+              <h5 class="card-title">Session List</h5>
+            </div>
+            <!-- Search Bar -->
+            <div class="dataTable-top">
+              <div class="dataTable-search">
+                <input class="dataTable-input" placeholder="Search..." type="text" id="searchInput"
+                  (input)="onSearch($event)" />
+              </div>
+            </div>
+
+            <!-- Table with stripped rows -->
+            <table class="table datatable" id="categoriesTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>formation</th>
+                  <th>formateur</th>
+                  <th>date</th>
+                  <th>action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let session of filteredSessions; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ session.formation?.name }}</td>
+                  <td>{{ session.formateur?.firstName }} {{ session.formateur?.lastName }}</td>
+                  <td>{{ session.startDate | date: 'dd/MM/yyyy' }}</td>
+                  <td>
+                    <div class="dropdown">
+                      <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        Actions
+                      </button>
+                      <ul class="dropdown-menu custom-dropdown">
+                        <li>
+                          <button class="dropdown-item text-danger" (click)="onDeleteSession(session._id)">
+                            <i class="bi bi-trash"></i> Delete
+                          </button>
+                        </li>
+                        <li>
+                          <button class="dropdown-item d-flex align-items-center gap-2 text-warning"
+                            data-bs-toggle="modal" data-bs-target="#SessionModal"
+                            (click)="onEditSession(session)">
+                            <i class="bi bi-pencil-square"></i>
+                            Update
+                          </button>
+                        </li>
+                      </ul>
+                    </div>
+
+                  </td>
+
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <form [formGroup]="sessionForm" (ngSubmit)="updateSession()">
+    <div class="modal fade" id="SessionModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="exampleModalLabel">Add Session</h1>
+
+
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <!-- Error Alert -->
+            <div *ngIf="errorMessage" class="alert alert-danger d-flex align-items-center" role="alert">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              {{ errorMessage }}
+            </div>
+
+            <!-- Success Alert -->
+            <div *ngIf="successMessage" class="alert alert-success d-flex align-items-center" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              {{ successMessage }}
+            </div>
+
+            <div class="mb-3">
+              <label for="formationId" class="col-form-label">liste Formation:</label>
+              <select formControlName="formationId" class="form-select" id="formationId" aria-label="Select a Formation"
+                (change)="onformationChange()">
+                <option value="" selected>Select a Formation</option>
+                <option *ngFor="let formation of formations " [value]="formation._id">{{ formation.name }}</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="formateurId" class="col-form-label">Liste Formateur:</label>
+              <select formControlName="formateurId" class="form-select" name="formateurId"
+                aria-label="Select a Formateur" [disabled]="!sessionForm.get('formationId')?.value">
+                <option value="" selected>Select a Formateur</option>
+                <option *ngFor="let formateur of formateurs" [value]="formateur._id">
+                  {{ formateur.firstName }}
+                </option>
+
+              </select>
+            </div>
+
+
+            <div class="mb-3">
+              <label for="date" class="col-form-label">Date</label>
+              <input type="date" class="form-control" name="date" formControlName="date" placeholder="Enter Date">
+            </div>
+            <div class="mb-3">
+              <label for="heure_deb" class="col-form-label">heure_deb</label>
+              <input type="time" class="form-control" name="heure_deb" formControlName="heure_deb"
+                placeholder="Enter price">
+            </div>
+            <div class="mb-3">
+              <label for="heure_fin" class="col-form-label">heure_fin</label>
+              <input type="time" class="form-control" name="heure_fin" formControlName="heure_fin"
+                placeholder="Enter heure">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            <button type="submit" class="btn btn-primary" [disabled]="sessionForm.invalid || isloding">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>

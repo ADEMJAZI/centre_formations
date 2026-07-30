@@ -1,0 +1,149 @@
+/* Categories Section - Compact Version */
+.category {
+  padding: 3rem 0;
+  background-color: #f8f9fa;
+}
+
+.section-title {
+  display: inline-block;
+  color: #06BBCC;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  position: relative;
+}
+
+.section-title:after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 2px;
+  background: #06BBCC;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.category h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 2rem;
+  color: #06BBCC;
+}
+
+/* Category Cards with Loop Animation */
+.content {
+  background: white;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  padding: 1.5rem 1rem !important;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  border: 1px solid #eee;
+  height: 100%;
+  text-align: center;
+  animation: floatCard 4s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Staggered Animation Delay for Wave Effect */
+.col-lg-3:nth-child(1) .content { animation-delay: 0s; }
+.col-lg-3:nth-child(2) .content { animation-delay: 0.2s; }
+.col-lg-3:nth-child(3) .content { animation-delay: 0.4s; }
+.col-lg-3:nth-child(4) .content { animation-delay: 0.6s; }
+.col-lg-3:nth-child(5) .content { animation-delay: 0.8s; }
+.col-lg-3:nth-child(6) .content { animation-delay: 1s; }
+.col-lg-3:nth-child(7) .content { animation-delay: 1.2s; }
+.col-lg-3:nth-child(8) .content { animation-delay: 1.4s; }
+
+/* Hover Effects */
+.content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(251, 135, 63, 0.1);
+  border-color: #06BBCC;
+  animation-play-state: paused; /* Pause floating on hover */
+}
+
+.content img {
+  height: 60px;
+  width: auto;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.content:hover img {
+  transform: scale(1.05);
+}
+
+.content h5 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.content h5 a {
+  color: #333;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.content:hover h5 a {
+  color: #06BBCC;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .category {
+    padding: 2.5rem 0;
+  }
+
+  .category h1 {
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .content {
+    padding: 1.25rem 0.75rem !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .content img {
+    height: 50px;
+  }
+
+  .content h5 {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .category {
+    padding: 2rem 0;
+  }
+
+  .category h1 {
+    font-size: 1.4rem;
+  }
+
+  .section-title {
+    font-size: 0.8rem;
+  }
+
+  .section-title:after {
+    width: 30px;
+  }
+}

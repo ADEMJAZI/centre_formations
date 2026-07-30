@@ -1,0 +1,125 @@
+<app-sidebar></app-sidebar>
+
+<main id="main" class="main">
+  <div class="pagetitle">
+    <h1>Dashboard</h1>
+    <nav>
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/dashboard">Home</a></li>
+        <li class="breadcrumb-item active">Payements</li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="section dashboard">
+    <div class="row">
+      <div class="container mt-4">
+        <div *ngIf="payements.length > 0">
+          <h2>Détails des paiements</h2>
+
+          <div *ngFor="let payment of payements">
+            <!-- CARD INFOS -->
+            <div class="card mb-4">
+              <div class="card-header"><h4>Informations générales</h4></div>
+              <div class="card-body">
+                <div class="row">
+                  <div class="col-md-6">
+                    <p><strong>Apprenant:</strong> {{ payment.apprenant.firstName }} {{ payment.apprenant.lastName }}</p>
+                    <p><strong>Formation:</strong> {{ payment.formation.name }}</p>
+                  </div>
+                  <div class="col-md-6">
+                    <p><strong>Montant total:</strong> {{ payment.montant }} DT</p>
+                    <p><strong>Montant restant:</strong> {{ payment.montant_restan }} DT</p>
+                    <p><strong>Statut:</strong>
+                      <span [ngClass]="{
+                        'badge bg-success': payment.status === 'completed',
+                        'badge bg-warning': payment.status === 'pending'
+                      }">
+                        {{ payment.status | titlecase }}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- FORMULAIRE NOUVEAU PAIEMENT -->
+            <div class="add-payment-section mb-4 p-3 bg-light rounded">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Nouveau paiement</h5>
+                <button
+                  class="btn btn-sm btn-primary"
+                  [disabled]="payment.status === 'completed' || payment.formation.apprenants.length < 2"
+                  (click)="togglePaymentForm()">
+                  <i class="bi bi-plus-circle me-1"></i>
+                  {{ showPaymentForm ? 'Masquer le formulaire' : 'Ajouter un paiement' }}
+                </button>
+              </div>
+
+              <form *ngIf="showPaymentForm"
+                (ngSubmit)="addPayment(payment.apprenant._id, payment.formation._id, payment._id)"
+                class="payment-form mt-3 p-3 bg-white rounded">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="montant" class="form-label">Montant (DT)</label>
+                    <div class="input-group">
+                      <input type="number" class="form-control" id="montant_tranche" name="montant_tranche"
+                        [(ngModel)]="paymentData.montant_tranche"
+                        placeholder="0.00" step="0.01" min="0" required>
+                      <span class="input-group-text">DT</span>
+                    </div>
+                  </div>
+
+                  <div class="col-12 text-end">
+                    <button type="button" class="btn btn-outline-secondary me-2" (click)="cancelForm(payment._id)">
+                      Annuler
+                    </button>
+                    <button type="submit" class="btn btn-success">
+                      Enregistrer
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+
+            <!-- HISTORIQUE DES TRANCHES -->
+            <div class="card">
+              <div class="card-header"><h4>Historique des tranches</h4></div>
+              <div class="card-body">
+                <div *ngIf="payment.tranches?.length > 0; else noTranches">
+                  <div class="table-responsive">
+                    <table class="table table-striped">
+                      <thead>
+                        <tr>
+                          <th>#</th>
+                          <th>Montant tranche</th>
+                          <th>Date de dépôt</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr *ngFor="let tranche of payment.tranches; let i = index">
+                          <td>{{ i + 1 }}</td>
+                          <td>{{ tranche.montant_tranche }} DT</td>
+                          <td>{{ tranche.date_tranche | date:'dd/MM/yyyy' }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <ng-template #noTranches>
+                  <div class="alert alert-info">
+                    Aucune tranche de paiement enregistrée pour cette formation.
+                  </div>
+                </ng-template>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="payements.length === 0" class="alert alert-info">
+          Aucun paiement enregistré.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

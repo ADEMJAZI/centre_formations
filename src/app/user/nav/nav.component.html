@@ -1,0 +1,68 @@
+<!-- N'oublie pas d'ajouter ce lien dans index.html (dans <head>) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <nav class="navbar navbar-expand-lg bg-white navbar-light shadow sticky-top p-0">
+    <a href="index.html" class="navbar-brand d-flex align-items-center px-4 px-lg-5">
+      <p class="m-0 fw-bold" style="font-size: 25px;">
+        <img src="../assets/user/img/icon1.png" alt="" height="50px" style="color: #080654d9;">
+       Centre de Formation
+      </p>
+    </a>
+
+    <button type="button" class="navbar-toggler me-4" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <div class="navbar-nav ms-auto p-4 p-lg-0">
+
+        <a routerLink="/home" class="nav-item nav-link">
+           Home
+        </a>
+
+        <a routerLink="/about" class="nav-item nav-link">
+          About
+        </a>
+
+        <a routerLink="/cours" class="nav-item nav-link">
+        Courses
+        </a>
+
+        <div class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+           Categories
+          </a>
+          <div class="dropdown-menu fade-down m-0">
+            <a *ngFor="let cat of categorys" class="dropdown-item" [routerLink]="['/formCat', cat._id]">
+              <i class="fas fa-folder me-2"></i> {{ cat.name }}
+            </a>
+          </div>
+        </div>
+        <!-- Conditionnel: connecté / non connecté -->
+        <ng-container *ngIf="islogged; else notLoggedIn">
+          <div class="nav-item dropdown">
+            <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+              <i class="fas fa-user-circle me-2"></i> Profile
+            </a>
+            <div class="dropdown-menu fade-down m-0">
+              <a *ngIf="user.role==='apprenant'" routerLink="/profil" class="dropdown-item">
+                <i class="fas fa-id-badge me-2"></i> My Profile
+              </a>
+              <a *ngIf="user.role==='formateur'" routerLink="/profil_formateur" class="dropdown-item">
+                <i class="fas fa-id-badge me-2"></i> My Profile
+              </a>
+              <a class="dropdown-item" (click)="logout()">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+              </a>
+            </div>
+          </div>
+        </ng-container>
+
+        <ng-template #notLoggedIn>
+          <a routerLink="/loginuser" class="nav-item nav-link">
+            <i class="fas fa-sign-in-alt me-2"></i> Login
+          </a>
+        </ng-template>
+      </div>
+    </div>
+  </nav>
